@@ -38,14 +38,14 @@ def load_artifacts():
 model, scaler = load_artifacts()
 
 # Dynamic side panel navigation
-st.sidebar.title("💳 Underwriting Portal")
+st.sidebar.title("💳 User Portal")
 page = st.sidebar.radio(
     "Select Dashboard View",
     ["🏠 Enterprise Overview", "🚀 Underwriter Risk Predictor", "📥 Batch Portfolio Predictor", "ℹ️ About Project"]
 )
 
 if page == "🏠 Enterprise Overview":
-    st.title("💳 Credit Card Default Risk Decision Center")
+    st.title("💳 team_cedence AI default detector ")
     st.write(
         """
         This platform leverages high-capacity machine learning pipelines to detect and mitigate
@@ -82,8 +82,8 @@ if page == "🏠 Enterprise Overview":
         )
         st.plotly_chart(fig, use_container_width=True)
 
-elif page == "🚀 Underwriter Risk Predictor":
-    st.title("🚀 Underwriter Decision Engine & Predictor")
+elif page == "🚀 Risk Predictor":
+    st.title("🚀 Decision Engine & Predictor")
 
     if model is None or scaler is None:
         st.error("⚠️ Trained model artifacts (best_default_dectector_model.pkl) or scalers (default_dectector_model.pkl) were not found in the GitHub repo.")
