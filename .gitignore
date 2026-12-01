@@ -10,8 +10,6 @@ env/
 venv/
 
 # Trained Model Artifacts (Typically saved to Git LFS or storage buckets instead of GitHub repo history)
-*.pkl
-*.joblib
 
 # Virtual environments
 .streamlit/
