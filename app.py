@@ -13,7 +13,7 @@ from utils import (
 
 # Configure page styling and headers
 st.set_page_config(
-    page_title="team_credence",
+    page_title="Credit Card Default Risk Decision Center",
     page_icon="💳",
     layout="wide"
 )
@@ -40,11 +40,11 @@ model, scaler = load_artifacts()
 st.sidebar.title("💳 User Portal")
 page = st.sidebar.radio(
     "Select Dashboard View",
-    ["🏠 Enterprise Overview", "🚀 Underwriter Risk Predictor", "ℹ️ About Project"]
+    ["🏠 Enterprise Overview", "🚀 Risk Predictor", "ℹ️ About Project"]
 )
 
 if page == "🏠 Enterprise Overview":
-    st.title("💳 Credit Card Default Risk Decision Center")
+    st.title("💳 team_credence")
     st.write(
         """
         This platform leverages high-capacity machine learning pipelines to detect and mitigate
@@ -66,10 +66,10 @@ if page == "🏠 Enterprise Overview":
     c3.metric("🟡 Medium Risk Accounts", medium)
     c4.metric("🟢 Low Risk Accounts", low)
 
-    st.info("💡 Navigate to the 'Underwriter Risk Predictor' page on the left sidebar to run predictions.")
+    st.info("💡 Navigate to the 'Risk Predictor' page on the left sidebar to run predictions.")
 
-elif page == "🚀 Underwriter Risk Predictor":
-    st.title("🚀 Underwriter Decision Engine & Predictor")
+elif page == "🚀 Risk Predictor":
+    st.title("🚀 Decision Engine & Predictor")
 
     if model is None or scaler is None:
         st.error("⚠️ Trained model artifacts (best_default_dectector_model.pkl) or scalers (default_dectector_model.pkl) were not found in the GitHub repo.")
