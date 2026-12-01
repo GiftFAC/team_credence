@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# Trained Model Artifacts (Typically saved to Git LFS or storage buckets instead of GitHub repo history)
+*.pkl
+*.joblib
+
+# Virtual environments
+.streamlit/
+
+# OS and System Files
+.DS_Store
+Thumbs.db
