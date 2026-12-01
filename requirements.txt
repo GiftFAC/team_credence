@@ -1,10 +1,10 @@
-pandas==<function version at 0x000001F18C64ADA0>
-numpy==<function version at 0x000001F18C64ADA0>
-matplotlib==<function version at 0x000001F18C64ADA0>
-seaborn==<function version at 0x000001F18C64ADA0>
-scikit-learn==<function version at 0x000001F18C64ADA0>
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
 xgboost
 openpyxl
-joblib==<function version at 0x000001F18C64ADA0>
-streamlit==<function version at 0x000001F18C64ADA0>
-plotly==<function version at 0x000001F18C64ADA0>
+joblib
+streamlit
+plotly
