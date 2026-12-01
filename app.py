@@ -13,7 +13,7 @@ from utils import (
 
 # Configure page styling and headers
 st.set_page_config(
-    page_title="Credit Card Default Risk Analyzer",
+    page_title="team_credence",
     page_icon="💳",
     layout="wide"
 )
@@ -37,7 +37,7 @@ def load_artifacts():
 model, scaler = load_artifacts()
 
 # Dynamic side panel navigation
-st.sidebar.title("💳 Underwriting Portal")
+st.sidebar.title("💳 User Portal")
 page = st.sidebar.radio(
     "Select Dashboard View",
     ["🏠 Enterprise Overview", "🚀 Underwriter Risk Predictor", "ℹ️ About Project"]
