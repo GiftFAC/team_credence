@@ -8,12 +8,13 @@ import plotly.express as px
 from utils import (
     categorize_risk,
     recommend_action,
-    dashboard_metrics
+    dashboard_metrics,
+    process_batch
 )
 
 # Configure page styling and headers
 st.set_page_config(
-    page_title="Credit Card Default Risk Decision Center",
+    page_title="Credit Card Default Risk Analyzer",
     page_icon="💳",
     layout="wide"
 )
@@ -37,14 +38,14 @@ def load_artifacts():
 model, scaler = load_artifacts()
 
 # Dynamic side panel navigation
-st.sidebar.title("💳 User Portal")
+st.sidebar.title("💳 Underwriting Portal")
 page = st.sidebar.radio(
     "Select Dashboard View",
-    ["🏠 Enterprise Overview", "🚀 Risk Predictor", "ℹ️ About Project"]
+    ["🏠 Enterprise Overview", "🚀 Underwriter Risk Predictor", "📥 Batch Portfolio Predictor", "ℹ️ About Project"]
 )
 
 if page == "🏠 Enterprise Overview":
-    st.title("💳 team_credence")
+    st.title("💳 Credit Card Default Risk Decision Center")
     st.write(
         """
         This platform leverages high-capacity machine learning pipelines to detect and mitigate
@@ -55,26 +56,39 @@ if page == "🏠 Enterprise Overview":
     if model is None or scaler is None:
         st.warning("⚠️ **Model files are missing!** Please make sure 'best_default_dectector_model.pkl' and 'default_dectector_model.pkl' are placed in the root directory of your GitHub repository.")
 
-    if "results" not in st.session_state:
+    # Pull dynamically updated stats from batch file uploads if available
+    if "batch_results" not in st.session_state:
         total, high, medium, low = 0, 0, 0, 0
+        st.info("💡 No batch portfolio has been loaded yet. Navigate to the '📥 Batch Portfolio Predictor' page on the left sidebar to upload client data.")
     else:
-        total, high, medium, low = dashboard_metrics(st.session_state["results"])
+        total, high, medium, low = dashboard_metrics(st.session_state["batch_results"])
+        st.success(f"📊 Dynamically displaying metrics for your uploaded portfolio ({total} active client accounts).")
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Processed Portfolios", total)
     c2.metric("🔴 High Risk Accounts", high)
     c3.metric("🟡 Medium Risk Accounts", medium)
     c4.metric("🟢 Low Risk Accounts", low)
+    
+    # If batch data exists, display a visual breakdown chart
+    if "batch_results" in st.session_state:
+        st.subheader("📊 Portfolio Risk Category Breakdown")
+        fig = px.pie(
+            st.session_state["batch_results"],
+            names="Risk Category",
+            color="Risk Category",
+            color_discrete_map={"🟢 Low Risk": "#2ca02c", "🟡 Medium Risk": "#bcbd22", "🔴 High Risk": "#d62728"},
+            hole=0.4
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
-    st.info("💡 Navigate to the 'Risk Predictor' page on the left sidebar to run predictions.")
-
-elif page == "🚀 Risk Predictor":
-    st.title("🚀 Decision Engine & Predictor")
+elif page == "🚀 Underwriter Risk Predictor":
+    st.title("🚀 Underwriter Decision Engine & Predictor")
 
     if model is None or scaler is None:
         st.error("⚠️ Trained model artifacts (best_default_dectector_model.pkl) or scalers (default_dectector_model.pkl) were not found in the GitHub repo.")
     else:
-        st.subheader("Approach 1: Predict Single Customer Account")
+        st.subheader("Predict Single Customer Account")
         with st.form("single_input_form"):
             c1, c2, c3 = st.columns(3)
             limit_balance = c1.number_input("Limit Balance (NT$)", min_value=5000, max_value=1000000, value=50000)
@@ -89,7 +103,6 @@ elif page == "🚀 Risk Predictor":
             # Submit & Calculate probabilities
             submitted = st.form_submit_button("Run Decision Assessment")
             if submitted:
-                # Map human values back to exact integer mappings used during model training
                 gender_val = 1 if gender == "Male" else 2
                 edu_map = {"Graduate School": 1, "University": 2, "High School": 3, "Others": 4}
                 marriage_map = {"Married": 1, "Single": 2, "Others": 3}
@@ -115,6 +128,43 @@ elif page == "🚀 Risk Predictor":
                 st.markdown(f"**Model Calculated Default Probability:** `{prob * 100:.2f}%`\n")
                 st.markdown(f"**Assessed Portfolio Category:** `{risk}`\n")
                 st.markdown(f"**Mandatory Prescriptive Action:** `{rec}`\n")
+
+elif page == "📥 Batch Portfolio Predictor":
+    st.title("📥 Bulk Portfolio Prediction Engine")
+    st.write("Upload a customer CSV file with billing history, and get dynamic, bulk default-risk predictions in real time.")
+    
+    if model is None or scaler is None:
+        st.error("⚠️ Trained model artifacts or scalers are missing. Cannot process CSV uploads.")
+    else:
+        uploaded_file = st.file_uploader("Choose a CSV File containing customer profiles", type=["csv"])
+        
+        if uploaded_file is not None:
+            try:
+                input_df = pd.read_csv(uploaded_file)
+                st.success("📂 File loaded successfully! Click below to begin underwriting batch prediction.")
+                
+                if st.button("⚡ Run Batch Risk Assessment"):
+                    with st.spinner("Running models over client data..."):
+                        results_df = process_batch(input_df, model, scaler)
+                        
+                        # Save to session state to update the Enterprise Overview metrics
+                        st.session_state["batch_results"] = results_df
+                        
+                        st.subheader("📋 Batch Prediction Output (Preview)")
+                        st.dataframe(
+                            results_df[["limit_balance", "age", "Default Probability", "Risk Category", "Recommended Action"]].head(20)
+                        )
+                        
+                        # Download processed CSV button
+                        output_csv = results_df.to_csv(index=False).encode('utf-8')
+                        st.download_button(
+                            label="📥 Download Fully Processed Predictions Spreadsheet",
+                            data=output_csv,
+                            file_name="default_predictions_output.csv",
+                            mime="text/csv"
+                        )
+            except Exception as e:
+                st.error(f"❌ File processing error: {e}. Please ensure columns align exactly with training configurations.")
 
 elif page == "ℹ️ About Project":
     st.header("Project Background: Credit Card Default Risk Prediction")
