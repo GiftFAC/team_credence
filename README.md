@@ -21,7 +21,7 @@ https://archive.ics.uci.edu/dataset/350/default%2Bof%2Bcredit%2Bcard%2Bclients
 2. Ademola Akinkunmi 
 3. Irene Eniye Itseore
 4. Akintayo Olusegun Joseph
-5.Tunbosun Theophilus Popoola
+5. Tunbosun Theophilus Popoola
 6. Bulus Timothy Bulus
 7. Michelle okhiria
 
