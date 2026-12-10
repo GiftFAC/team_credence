@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -15,7 +14,7 @@ from utils import (
 
 # Configure page styling and headers
 st.set_page_config(
-    page_title="Credit Card Default Risk Analyzer(team_credence)",
+    page_title="Credit Card Default Risk Analyzer",
     page_icon="💳",
     layout="wide"
 )
