@@ -50,3 +50,7 @@ The project follows these major stages:
 -> Model development and training.
 -> Model evaluation and comparison.
 -> Model saving and documentation.
+
+## Streamlit Application
+https://team-credence.streamlit.app/
+
